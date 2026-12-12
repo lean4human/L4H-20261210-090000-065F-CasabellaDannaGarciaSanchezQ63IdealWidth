@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty complement of the full nonnegative integers satisfies the hypothesis.",
+      "clause": "numerical-semigroup",
+      "conclusion": "The remaining width obligations apply to each semigroup satisfying that finite complement hypothesis.",
+      "definitions": "The bundled additive submonoid already contains zero and has closure under addition.",
+      "dependencies": "The translation uses Mathlib’s additive submonoid on natural numbers and finiteness of the complement.",
+      "hypotheses": "The finite complement is an explicit hypothesis, exactly as in the paper’s definition in Section Two.",
+      "nonvacuity": "The full nonnegative integers and every ordinary numerical semigroup furnish admissible inputs.",
+      "quantifiers": "The universal quantifier ranges over every additive submonoid of the nonnegative integers.",
+      "scope_and_credit": "The original authors define this domain in Section Two and use it throughout Question Six Point Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero cannot satisfy the least-member hypothesis. The value one occurs for the full nonnegative integers.",
+      "clause": "multiplicity",
+      "conclusion": "This hypothesis fixes the unique multiplicity used in both width bounds.",
+      "definitions": "The positivity predicate removes zero and IsLeast requires both membership and minimality.",
+      "dependencies": "The natural ordering supplies a least positive member of any nonempty subset of the positive natural numbers.",
+      "hypotheses": "Cofiniteness ensures a positive member exists, so a least positive member is available for every admissible semigroup.",
+      "nonvacuity": "Every ordinary numerical semigroup has a least positive member, namely the start of its positive tail.",
+      "quantifiers": "For every candidate natural multiplicity, the consequent applies when that number is the least positive member of the given semigroup.",
+      "scope_and_credit": "The smallest-positive-member definition is explicit in Section Two of the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every multiple of the multiplicity is in the semigroup, and multiplicity one therefore gives genus zero.",
+      "clause": "gap-counts",
+      "conclusion": "The genus and the counts in the nonzero residue classes are uniquely determined by the input semigroup.",
+      "definitions": "The two natural cardinalities count the complement subtype and its subtype constrained by the modulus equation.",
+      "dependencies": "The count of all gaps agrees with the sum of the positive residue counts, as in the paper’s gap-chain description.",
+      "hypotheses": "Cofiniteness makes both counted subtypes finite, and the least-positive-member condition makes the modulus positive.",
+      "nonvacuity": "For multiplicity greater than one, each positive integer strictly below the multiplicity is a gap in its own residue.",
+      "quantifiers": "The genus counts all gaps, and each residue count ranges over all gaps in the specified residue class.",
+      "scope_and_credit": "Section Two defines gaps and genus. The residue-chain description on page Five and Remark Four Point Seven identify the counts used in the dossier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The unit ideal given by the semigroup itself belongs to the family and must be included when taking the maximum.",
+      "clause": "normalized-ideals",
+      "conclusion": "The predicate selects exactly the representatives with minimum zero in the paper’s ideal class monoid.",
+      "definitions": "Containing zero makes zero the minimum, and the addition clause is closure under adding every semigroup element.",
+      "dependencies": "Natural-number sets encode minimum zero by membership. The operand order agrees with the ideal condition by commutativity.",
+      "hypotheses": "Zero in the semigroup makes the closure condition equivalent to equality under ideal addition with the semigroup. Cofiniteness also supplies a large translating semigroup element for the relative ideal condition.",
+      "nonvacuity": "Every input semigroup is itself a normalized ideal because it contains zero and is closed under addition.",
+      "quantifiers": "The definition applies to every subset of the nonnegative integers appearing in a candidate antichain.",
+      "scope_and_credit": "The paper defines relative ideals in Section Two and their normalized representatives immediately before Proposition Three Point Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty and singleton finsets meet the pairwise condition, and distinctness removes the reflexive comparison.",
+      "clause": "inclusion-antichains",
+      "conclusion": "An antichain witness contributes its exact cardinality to the set over which the maximum is taken.",
+      "definitions": "An antichain consists of normalized ideals for which neither member of any distinct pair is included in the other.",
+      "dependencies": "The finset cardinality counts distinct ideals, and both comparison directions are enforced by swapping the ordered pair.",
+      "hypotheses": "All members are required to satisfy the normalized ideal predicate before their inclusion comparisons enter the definition.",
+      "nonvacuity": "A singleton consisting of the semigroup itself attains size one for each admissible input.",
+      "quantifiers": "An attained size has a finite witness of that cardinality, with the pairwise rule checked for every ordered pair of distinct members.",
+      "scope_and_credit": "Page Five defines antichain and width, and Question Six Point Three specifies inclusion of ideals as the order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At multiplicity one there is exactly one normalized ideal and the greatest antichain size is one.",
+      "clause": "attained-width",
+      "conclusion": "The specified width is attained by an inclusion antichain, and every inclusion antichain has size at most that width.",
+      "definitions": "Being greatest includes membership in the set of attainable sizes as well as comparison with each of its elements.",
+      "dependencies": "A finite gap set gives a finite family of normalized ideals and a finite set of antichain sizes.",
+      "hypotheses": "Each normalized ideal contains the semigroup and is determined by its intersection with the finite gap set.",
+      "nonvacuity": "The singleton antichain of the semigroup makes the attainable size set nonempty.",
+      "quantifiers": "For each admissible semigroup and its multiplicity, there exists one greatest attained antichain size.",
+      "scope_and_credit": "The maximum in the paper’s definition of width applies to the ideal inclusion poset used in Question Six Point Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For multiplicity one the relevant set is empty and there is one subset of size zero.",
+      "clause": "binomial-lower-bound",
+      "conclusion": "The binomial coefficient occurs on the left of the inequality and the greatest attained size on the right.",
+      "definitions": "The lower term chooses the middle size of subsets from the integers strictly between zero and the multiplicity.",
+      "dependencies": "The fixed dossier compares the ideals generated by the small-gap subsets using inclusion, and natural division encodes the floor.",
+      "hypotheses": "Every positive integer below the multiplicity is a gap, by the defining minimality condition.",
+      "nonvacuity": "The small-gap subsets in the dossier give an attained antichain of the stated cardinality.",
+      "quantifiers": "The binomial term bounds the width from below for every cofinite additive submonoid at its own multiplicity.",
+      "scope_and_credit": "The dossier supplies the explicit binomial bound. Its improvement is strict from multiplicity five over the multiplicity-only estimate in Remark Four Point Nineteen, and the pigeonhole estimate can be larger.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With multiplicity one the product has no factors and the coefficient at genus zero is one.",
+      "clause": "residue-coefficient-upper-bound",
+      "conclusion": "The stated coefficient bounds the width from above, as required by the last inequality of the frozen Lean proposition.",
+      "definitions": "Each factor sums the powers from degree zero through the gap count of its residue class, and the coefficient is taken at the floor of half the genus.",
+      "dependencies": "The dossier embeds the ideal poset in a product of residue chains and uses the symmetric chain decomposition for its middle rank. Lean adds one to the gap count because the range excludes its upper endpoint.",
+      "hypotheses": "The modulus is the least positive member and the cofinite hypothesis makes every residue count finite.",
+      "nonvacuity": "For positive residue classes of an admissible semigroup, each chain factor contains its degree zero monomial and the middle degree ranges over the finite product.",
+      "quantifiers": "For each admissible semigroup, the bound’s product uses precisely the positive residues below its multiplicity.",
+      "scope_and_credit": "The dossier supplies the bound in response to the original upper-bound question. The classical chain decomposition is due to de Bruijn, van Ebbenhorst Tengbergen, and Kruyswijk.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the multiplicity is one, additive closure forces the full nonnegative integers, hence genus zero, one ideal, an empty product, and both bounds equal to one.",
+      "clause": "joint-bounds-and-boundary",
+      "conclusion": "The two comparisons constrain an attained width, with the lower term at most the width and the width at most the coefficient.",
+      "definitions": "The coefficient is taken in the residue polynomial with natural coefficients, and the lower term is the middle binomial coefficient.",
+      "dependencies": "The general proposition uses the finiteness and order definitions together with the two explicit expressions justified in the fixed dossier.",
+      "hypotheses": "The domain includes the full nonnegative integers under the same cofinite and multiplicity hypotheses as every other semigroup.",
+      "nonvacuity": "Multiplicity one is realized by the full nonnegative integers. Larger multiplicities are realized by ordinary numerical semigroups.",
+      "quantifiers": "Both bounds hold for the same greatest antichain size of each numerical semigroup and its actual multiplicity.",
+      "scope_and_credit": "The two inequalities concretize the two consecutive questions in Question Six Point Three. The dossier’s fixed-genus extremal result and the paper’s factorization-length questions have separate scopes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "50c704d084dad19f6a5ef05e5820835fc9a14923978d57d3ec78945cf3e200fe",
+  "repository": "lean4human/L4H-20261210-090000-065F-CasabellaDannaGarciaSanchezQ63IdealWidth",
+  "reviewer_operation": "site-review-o0H8HpAZNdosB8qZoYLThzPbfNavISgMMIIgPSBvlHc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the authors’ original statements on pages two through five and both sentences of Question Six Point Three on page nineteen of the February 2023 preprint. Remark Four Point Nineteen on page twelve gives the preceding lower bounds. The frozen target addresses both parts with the dossier’s explicit bounds and requires an attained width under the paper’s inclusion order. The domain, normalizations, residue counts, inequality directions and multiplicity-one case all match the frozen bilingual manuscript and Lean definitions. The separate fixed-genus extremum and the independent factorization questions impose no further clauses on this target.",
+  "source_digest": "82f5299d8fa5cef6376bbf4031b0bcb76932d5575b4f61fa6e58577517439457",
+  "target_id": "proposition"
+}

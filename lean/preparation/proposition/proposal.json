@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $S$ be a numerical semigroup, a cofinite additive submonoid of $\\mathbb N_0$.",
+      "id": "numerical-semigroup",
+      "lean_fragment": "  ∀ (S : AddSubmonoid ℕ) (m : ℕ),\n    Set.Finite {n : ℕ | n ∉ S} →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $m=\\min(S\\setminus\\{0\\})$ be its multiplicity",
+      "id": "multiplicity",
+      "lean_fragment": "  ∀ (S : AddSubmonoid ℕ) (m : ℕ),\n    Set.Finite {n : ℕ | n ∉ S} →\n    IsLeast {n : ℕ | 0 < n ∧ n ∈ S} m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $G=\\mathbb N_0\\setminus S$ be its gap set, and let $g=|G|$ be its genus. For $1\\le i<m$, let $k_i=|\\{n\\in G:n\\equiv i\\pmod m\\}|$.",
+      "id": "gap-counts",
+      "lean_fragment": "noncomputable def casabellaQ63Genus (S : AddSubmonoid ℕ) : ℕ :=\n  Nat.card {n : ℕ // n ∉ S}\n\nnoncomputable def casabellaQ63ResidueGapCount (S : AddSubmonoid ℕ) (m i : ℕ) : ℕ :=\n  Nat.card {n : ℕ // n ∉ S ∧ n % m = i}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A normalized ideal of $S$ is a set $I\\subseteq\\mathbb N_0$ with $0\\in I$ and $I+S\\subseteq I$.",
+      "id": "normalized-ideals",
+      "lean_fragment": "def casabellaQ63IsNormalizedIdeal (S : AddSubmonoid ℕ) (I : Set ℕ) : Prop :=\n  0 ∈ I ∧ ∀ a ∈ I, ∀ s ∈ S, a + s ∈ I",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $w(S)$ be the largest size of an antichain of these ideals ordered by inclusion.",
+      "id": "inclusion-antichains",
+      "lean_fragment": "def casabellaQ63AntichainSizes (S : AddSubmonoid ℕ) : Set ℕ :=\n  {n | ∃ A : Finset (Set ℕ),\n    A.card = n ∧\n    (∀ I ∈ A, casabellaQ63IsNormalizedIdeal S I) ∧\n    (∀ I ∈ A, ∀ J ∈ A, I ≠ J → ¬ (I ⊆ J))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $w(S)$ be the largest size of an antichain of these ideals ordered by inclusion.",
+      "id": "attained-width",
+      "lean_fragment": "    ∃ w : ℕ,\n      IsGreatest (casabellaQ63AntichainSizes S) w ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\binom{m-1}{\\lfloor(m-1)/2\\rfloor}\n\\ \\le\\ w(S)\\ \\le\\",
+      "id": "binomial-lower-bound",
+      "lean_fragment": "      IsGreatest (casabellaQ63AntichainSizes S) w ∧\n      Nat.choose (m - 1) ((m - 1) / 2) ≤ w ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\binom{m-1}{\\lfloor(m-1)/2\\rfloor}\n\\ \\le\\ w(S)\\ \\le\\\n[x^{\\lfloor g/2\\rfloor}]\\prod_{i=1}^{m-1}\\left(\\sum_{j=0}^{k_i}x^j\\right).\n$$",
+      "id": "residue-coefficient-upper-bound",
+      "lean_fragment": "noncomputable def casabellaQ63ResidueUpperBound (S : AddSubmonoid ℕ) (m : ℕ) : ℕ :=\n  let residuePolynomial : Polynomial ℕ :=\n    ∏ i : Fin (m - 1),\n      ∑ j ∈ Finset.range (casabellaQ63ResidueGapCount S m (i.val + 1) + 1),\n        (Polynomial.X : Polynomial ℕ) ^ j\n  residuePolynomial.coeff (casabellaQ63Genus S / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the following bounds for every numerical semigroup $S$.\n\n$$\n\\binom{m-1}{\\lfloor(m-1)/2\\rfloor}\n\\ \\le\\ w(S)\\ \\le\\\n[x^{\\lfloor g/2\\rfloor}]\\prod_{i=1}^{m-1}\\left(\\sum_{j=0}^{k_i}x^j\\right).\n$$\n\nHere $[x^a]P(x)$ denotes the coefficient of $x^a$ in $P(x)$. For $m=1$, the product is empty and equals $1$, and both bounds are $1$.",
+      "id": "joint-bounds-and-boundary",
+      "lean_fragment": "noncomputable def casabellaQ63ResidueUpperBound (S : AddSubmonoid ℕ) (m : ℕ) : ℕ :=\n  let residuePolynomial : Polynomial ℕ :=\n    ∏ i : Fin (m - 1),\n      ∑ j ∈ Finset.range (casabellaQ63ResidueGapCount S m (i.val + 1) + 1),\n        (Polynomial.X : Polynomial ℕ) ^ j\n  residuePolynomial.coeff (casabellaQ63Genus S / 2)\n\n/-- Explicit lower and upper bounds for the width in Question 6.3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (S : AddSubmonoid ℕ) (m : ℕ),\n    Set.Finite {n : ℕ | n ∉ S} →\n    IsLeast {n : ℕ | 0 < n ∧ n ∈ S} m →\n    ∃ w : ℕ,\n      IsGreatest (casabellaQ63AntichainSizes S) w ∧\n      Nat.choose (m - 1) ((m - 1) / 2) ≤ w ∧\n      w ≤ casabellaQ63ResidueUpperBound S m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3ffb5a3e381d783ebeb3b424dd8870281f758d61",
+  "reading": {
+    "en": {
+      "contribution": "For every numerical semigroup, the proposition expresses the attained maximum size of an antichain and gives an explicit binomial lower bound and a residue chain coefficient upper bound. The binomial lower bound improves the paper’s multiplicity-only estimate from multiplicity five onward. The pigeonhole estimate can be larger.",
+      "credit": "Laura Casabella, Marco D’Anna, and Pedro A. García-Sánchez posed the question in their February 2023 preprint and gave the earlier lower bounds. The fixed Trureturing dossier proves the two explicit inequalities and uses the symmetric chain decomposition of de Bruijn, van Ebbenhorst Tengbergen, and Kruyswijk for the upper bound.",
+      "motivation": "The authors ask for better bounds on the width of normalized ideals ordered by inclusion and for a possible upper bound. Their paper previously gives a multiplicity bound and a pigeonhole bound.",
+      "statement": "Let $S$ be a numerical semigroup, a cofinite additive submonoid of $\\mathbb N_0$. Let $m=\\min(S\\setminus\\{0\\})$ be its multiplicity, let $G=\\mathbb N_0\\setminus S$ be its gap set, and let $g=|G|$ be its genus. For $1\\le i<m$, let $k_i=|\\{n\\in G:n\\equiv i\\pmod m\\}|$.\n\nA normalized ideal of $S$ is a set $I\\subseteq\\mathbb N_0$ with $0\\in I$ and $I+S\\subseteq I$. Let $w(S)$ be the largest size of an antichain of these ideals ordered by inclusion.\n\nProve the following bounds for every numerical semigroup $S$.\n\n$$\n\\binom{m-1}{\\lfloor(m-1)/2\\rfloor}\n\\ \\le\\ w(S)\\ \\le\\\n[x^{\\lfloor g/2\\rfloor}]\\prod_{i=1}^{m-1}\\left(\\sum_{j=0}^{k_i}x^j\\right).\n$$\n\nHere $[x^a]P(x)$ denotes the coefficient of $x^a$ in $P(x)$. For $m=1$, the product is empty and equals $1$, and both bounds are $1$.",
+      "title": "Casabella–D’Anna–García-Sánchez Question 6.3 on the width of normalized ideals under inclusion"
+    },
+    "zh": {
+      "contribution": "命题对每个数值半群刻画最大反链的可达大小，并给出二项式下界和由各剩余类空缺数决定的多项式中间系数上界。从重数五起，二项式下界严格改进原文仅依赖重数的估计。原文的鸽巢下界在某些半群上更大。",
+      "credit": "Laura Casabella、Marco D’Anna 和 Pedro A. García-Sánchez 于二〇二三年二月的预印本提出原问，并给出先前的下界。固定 Trureturing 档案给出两个显式界的书面证明，其中上界使用 de Bruijn、van Ebbenhorst Tengbergen 和 Kruyswijk 的对称链分解。",
+      "motivation": "原作者询问能否改进规范化理想按包含排序的宽度下界，并能否给出上界。论文此前给出仅依赖重数的下界及鸽巢下界。",
+      "statement": "设 $S$ 为数值半群，即 $\\mathbb N_0$ 中余集有限的加法子幺半群。记 $m=\\min(S\\setminus\\{0\\})$ 为其重数，$G=\\mathbb N_0\\setminus S$ 为其空缺集，$g=|G|$ 为其亏格。对 $1\\le i<m$，令 $k_i=|\\{n\\in G:n\\equiv i\\pmod m\\}|$。\n\n$S$ 的规范化理想是满足 $0\\in I$ 且 $I+S\\subseteq I$ 的集合 $I\\subseteq\\mathbb N_0$。所有规范化理想按包含关系排序，记 $w(S)$ 为该偏序中反链的最大大小。\n\n证明每个数值半群 $S$ 都满足以下上下界。\n\n$$\n\\binom{m-1}{\\lfloor(m-1)/2\\rfloor}\n\\ \\le\\ w(S)\\ \\le\\\n[x^{\\lfloor g/2\\rfloor}]\\prod_{i=1}^{m-1}\\left(\\sum_{j=0}^{k_i}x^j\\right).\n$$\n\n其中 $[x^a]P(x)$ 表示 $P(x)$ 中 $x^a$ 的系数。若 $m=1$，空积取 $1$，两侧的界均为 $1$。",
+      "title": "Casabella–D’Anna–García-Sánchez 问题 6.3：规范化理想按包含排序的宽度"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-090000-065F-CasabellaDannaGarciaSanchezQ63IdealWidth",
+  "review_scope": {
+    "boundary_cases": "Multiplicity zero is excluded by the least-positive-member condition. Multiplicity one gives the full nonnegative integers, genus zero, a singleton ideal family and the constant polynomial one.",
+    "correspondence": {
+      "conclusion": "Each admissible semigroup has an attained greatest inclusion-antichain size lying between the middle binomial count and the middle coefficient of its residue-chain product.",
+      "correspondence": "The paper’s open-ended request is instantiated by the two concrete bounds proved in the fixed Trureturing dossier. The Lean definitions preserve the same order, residues, cardinalities, and inequality directions.",
+      "definitions": "Section Two defines numerical semigroups, gaps, genus and multiplicity. Section Three defines normalized ideals, antichains and width. The fixed dossier specifies the residue counts and middle coefficient.",
+      "hypotheses": "The proposition assumes a cofinite additive submonoid of the nonnegative integers and its least positive member as multiplicity. Normalized ideals contain zero and are closed under addition by a semigroup element.",
+      "reviewer": "site-review-o0H8HpAZNdosB8qZoYLThzPbfNavISgMMIIgPSBvlHc",
+      "scope": "The target is uniform in the input semigroup and bounds its individual inclusion width. The lower bound improves the multiplicity-only estimate from multiplicity five. The fixed-multiplicity and fixed-genus extremum and the factorization question have separate scopes.",
+      "source_statement": "Question Six Point Three on page nineteen of the authors’ February 2023 preprint asks for better bounds on the inclusion width and for a possible upper bound."
+    },
+    "dependencies": "The frozen Lean file imports Mathlib and defines the required quantities locally. The written proof draws on the original paper’s inclusion and residue descriptions and the classical symmetric chain decomposition.",
+    "domains": "The Lean objects are natural-number additive submonoids, subsets of natural numbers, finite families of distinct subsets and polynomials with natural coefficients.",
+    "nonvacuity": "Every cofinite input has a positive member and supplies its own unit ideal, so the multiplicity exists and the singleton antichain attains size one. The gap set is finite and determines a finite family of possible ideals.",
+    "preparer": "site-publication-3ffb5a3e381d783ebeb3b424dd8870281f758d61",
+    "reviewer": "site-review-o0H8HpAZNdosB8qZoYLThzPbfNavISgMMIIgPSBvlHc",
+    "source_sha256": "82f5299d8fa5cef6376bbf4031b0bcb76932d5575b4f61fa6e58577517439457",
+    "target_digest": "fa6288467e944823c9599365a5b809df68814b2e11aac52b5796031e2d27350e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Laura Casabella",
+      "Marco D’Anna",
+      "Pedro A. García-Sánchez"
+    ],
+    "locator": "Section Six, Open Questions, Question 6.3 on printed and PDF page 19. Section Two on page 2 defines numerical semigroups, gaps, genus and multiplicity. Section Three on page 4 defines normalized ideals before Proposition Three point Three. Page 5 defines width before Proposition Three point Four. Remark Four point Nineteen on page 12 gives the earlier lower bounds.",
+    "path": "README.md",
+    "prior_credit": "Laura Casabella, Marco D’Anna, and Pedro A. García-Sánchez posed Question 6.3 and gave the earlier lower bounds. The cited Trureturing dossier proves the binomial lower bound and the residue coefficient upper bound. The upper bound uses the symmetric chain decomposition for products of chains due to N. G. de Bruijn, Ca. van Ebbenhorst Tengbergen, and D. Kruyswijk.",
+    "revision": "3ffb5a3e381d783ebeb3b424dd8870281f758d61",
+    "sha256": "82f5299d8fa5cef6376bbf4031b0bcb76932d5575b4f61fa6e58577517439457"
+  },
+  "source_digest": "82f5299d8fa5cef6376bbf4031b0bcb76932d5575b4f61fa6e58577517439457",
+  "sources": {
+    "README.md": {
+      "sha256": "82f5299d8fa5cef6376bbf4031b0bcb76932d5575b4f61fa6e58577517439457"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The ideals with minimum zero of a numerical semigroup. -/\ndef casabellaQ63IsNormalizedIdeal (S : AddSubmonoid ℕ) (I : Set ℕ) : Prop :=\n  0 ∈ I ∧ ∀ a ∈ I, ∀ s ∈ S, a + s ∈ I\n\n/-- The sizes attained by antichains of normalized ideals ordered by inclusion. -/\ndef casabellaQ63AntichainSizes (S : AddSubmonoid ℕ) : Set ℕ :=\n  {n | ∃ A : Finset (Set ℕ),\n    A.card = n ∧\n    (∀ I ∈ A, casabellaQ63IsNormalizedIdeal S I) ∧\n    (∀ I ∈ A, ∀ J ∈ A, I ≠ J → ¬ (I ⊆ J))}\n\nnoncomputable def casabellaQ63Genus (S : AddSubmonoid ℕ) : ℕ :=\n  Nat.card {n : ℕ // n ∉ S}\n\nnoncomputable def casabellaQ63ResidueGapCount (S : AddSubmonoid ℕ) (m i : ℕ) : ℕ :=\n  Nat.card {n : ℕ // n ∉ S ∧ n % m = i}\n\n/-- The middle coefficient of the product of the residue chain polynomials. -/\nnoncomputable def casabellaQ63ResidueUpperBound (S : AddSubmonoid ℕ) (m : ℕ) : ℕ :=\n  let residuePolynomial : Polynomial ℕ :=\n    ∏ i : Fin (m - 1),\n      ∑ j ∈ Finset.range (casabellaQ63ResidueGapCount S m (i.val + 1) + 1),\n        (Polynomial.X : Polynomial ℕ) ^ j\n  residuePolynomial.coeff (casabellaQ63Genus S / 2)\n\n/-- Explicit lower and upper bounds for the width in Question 6.3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (S : AddSubmonoid ℕ) (m : ℕ),\n    Set.Finite {n : ℕ | n ∉ S} →\n    IsLeast {n : ℕ | 0 < n ∧ n ∈ S} m →\n    ∃ w : ℕ,\n      IsGreatest (casabellaQ63AntichainSizes S) w ∧\n      Nat.choose (m - 1) ((m - 1) / 2) ≤ w ∧\n      w ≤ casabellaQ63ResidueUpperBound S m\n",
+    "state": "preparing",
+    "target_digest": "fa6288467e944823c9599365a5b809df68814b2e11aac52b5796031e2d27350e"
+  },
+  "target_id": "proposition"
+}
