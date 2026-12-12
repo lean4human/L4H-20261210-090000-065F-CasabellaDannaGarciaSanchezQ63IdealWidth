@@ -26,7 +26,7 @@ The portal freezes the statement below and registers the exact [Lean target](../
 
 ## Source or original work
 
-    Laura Casabella, Marco D’Anna, and Pedro A. García-Sánchez, Apéry Sets and the Ideal Class Monoid of a Numerical Semigroup, arXiv:2302.09647v2 (22 February 2023). Journal DOI 10.1007/s00009-023-02550-8. §6, Question 6.3, p. 19 (printed and PDF). Numerical semigroups are defined on p. 2 in §2, normalized ideals on p. 4 in §3, and width on p. 5 before Proposition 3.4. Remark 4.19 on p. 11 gives the earlier lower bounds.
+    Laura Casabella, Marco D’Anna, and Pedro A. García-Sánchez, Apéry Sets and the Ideal Class Monoid of a Numerical Semigroup, arXiv:2302.09647v2 (22 February 2023). Journal DOI 10.1007/s00009-023-02550-8. Section Six, Open Questions, Question 6.3 on printed and PDF page 19. Section Two on page 2 defines numerical semigroups, gaps, genus and multiplicity. Section Three on page 4 defines normalized ideals before Proposition Three point Three. Page 5 defines width before Proposition Three point Four. Remark Four point Nineteen on page 12 gives the earlier lower bounds. The authors ask for a better lower bound and for an upper bound on the width under inclusion. The two formulas in the statement are the bounds proved in the cited Trureturing dossier. The binomial bound improves the multiplicity-only estimate from multiplicity five onward. The paper’s pigeonhole estimate can be larger.
 
 ## Definitions and assumptions
 
@@ -36,11 +36,11 @@ The portal freezes the statement below and registers the exact [Lean target](../
 
 Authors: Laura Casabella, Marco D’Anna, Pedro A. García-Sánchez
 
-Location: §6, Question 6.3, p. 19 (printed and PDF). Numerical semigroups are defined on p. 2 in §2, normalized ideals on p. 4 in §3, and width on p. 5 before Proposition 3.4. Remark 4.19 on p. 11 gives the earlier lower bounds.
+Location: Section Six, Open Questions, Question 6.3 on printed and PDF page 19. Section Two on page 2 defines numerical semigroups, gaps, genus and multiplicity. Section Three on page 4 defines normalized ideals before Proposition Three point Three. Page 5 defines width before Proposition Three point Four. Remark Four point Nineteen on page 12 gives the earlier lower bounds.
 
-Casabella, D’Anna, and García-Sánchez posed Question 6.3 and gave earlier lower bounds in Remark 4.19. The cited TrureTuring dossier supplies a written proof of the binomial lower bound and residue coefficient upper bound. It also computes the maximum width at fixed multiplicity and genus.
+Laura Casabella, Marco D’Anna, and Pedro A. García-Sánchez posed Question 6.3 and gave the earlier lower bounds. The cited Trureturing dossier proves the binomial lower bound and the residue coefficient upper bound. The upper bound uses the symmetric chain decomposition for products of chains due to N. G. de Bruijn, Ca. van Ebbenhorst Tengbergen, and D. Kruyswijk.
 
-Previous manuscript commit: `e56320eaf4dbfd3de7f19a7f084e2c17edaeea62`
+Previous manuscript commit: `de662bab6bc5ace97a98aff9aad6e90c8c3ef6f0`
 
 ## 中文题名
 
@@ -68,7 +68,7 @@ $$
 
 ## 中文来源说明
 
-Laura Casabella、Marco D’Anna 和 Pedro A. García-Sánchez，《数值半群的 Apéry 集与理想类幺半群》，arXiv:2302.09647v2（2023 年 2 月 22 日）。 期刊 DOI 10.1007/s00009-023-02550-8。第 6 节问题 6.3，印刷页与 PDF 均为第 19 页。数值半群见第 2 页第 2 节，规范化理想见第 4 页第 3 节，宽度见第 5 页命题 3.4 前。已有下界见第 11 页备注 4.19。
+Laura Casabella、Marco D’Anna 和 Pedro A. García-Sánchez，《数值半群的 Apéry 集与理想类幺半群》，arXiv:2302.09647v2（2023 年 2 月 22 日）。期刊 DOI 10.1007/s00009-023-02550-8。第 6 节第 19 页（印刷页与 PDF）的问题 6.3。第 2 节第 2 页定义数值半群、空缺、亏格和重数。第 3 节第 4 页命题 3.3 前定义规范化理想，第 5 页命题 3.4 前定义宽度。第 12 页备注 4.19 给出先前的下界。 作者询问能否改进包含序宽度的下界，以及能否给出上界。题面的两条公式来自所引 Trureturing 档案的书面解答。重数至少为五时，二项式界改进了仅依赖重数的下界。原文的鸽巢下界在某些半群上更大。
 
 ## Mathematical value
 
