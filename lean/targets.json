@@ -24,6 +24,30 @@
           "value": "当重数至少为五时，二项式下界改进了原文中仅依赖重数的下界。上界利用了空缺在各剩余类中的分布。"
         }
       },
+      "review": {
+        "boundary_cases": "Multiplicity zero is excluded by the least-positive-member condition. Multiplicity one gives the full nonnegative integers, genus zero, a singleton ideal family and the constant polynomial one.",
+        "correspondence": {
+          "conclusion": "Each admissible semigroup has an attained greatest inclusion-antichain size lying between the middle binomial count and the middle coefficient of its residue-chain product.",
+          "correspondence": "The paper’s open-ended request is instantiated by the two concrete bounds proved in the fixed Trureturing dossier. The Lean definitions preserve the same order, residues, cardinalities, and inequality directions.",
+          "definitions": "Section Two defines numerical semigroups, gaps, genus and multiplicity. Section Three defines normalized ideals, antichains and width. The fixed dossier specifies the residue counts and middle coefficient.",
+          "hypotheses": "The proposition assumes a cofinite additive submonoid of the nonnegative integers and its least positive member as multiplicity. Normalized ideals contain zero and are closed under addition by a semigroup element.",
+          "reviewer": "site-review-o0H8HpAZNdosB8qZoYLThzPbfNavISgMMIIgPSBvlHc",
+          "scope": "The target is uniform in the input semigroup and bounds its individual inclusion width. The lower bound improves the multiplicity-only estimate from multiplicity five. The fixed-multiplicity and fixed-genus extremum and the factorization question have separate scopes.",
+          "source_statement": "Question Six Point Three on page nineteen of the authors’ February 2023 preprint asks for better bounds on the inclusion width and for a possible upper bound."
+        },
+        "dependencies": "The frozen Lean file imports Mathlib and defines the required quantities locally. The written proof draws on the original paper’s inclusion and residue descriptions and the classical symmetric chain decomposition.",
+        "domains": "The Lean objects are natural-number additive submonoids, subsets of natural numbers, finite families of distinct subsets and polynomials with natural coefficients.",
+        "evidence": {
+          "audit_sha256": "44d125a58828ac83adee179c10f0a4135373e5c03ce80fb6f8fe69eedd033429",
+          "owner_pull_request": 1,
+          "proposal_sha256": "50c704d084dad19f6a5ef05e5820835fc9a14923978d57d3ec78945cf3e200fe"
+        },
+        "nonvacuity": "Every cofinite input has a positive member and supplies its own unit ideal, so the multiplicity exists and the singleton antichain attains size one. The gap set is finite and determines a finite family of possible ideals.",
+        "preparer": "site-publication-3ffb5a3e381d783ebeb3b424dd8870281f758d61",
+        "reviewer": "site-review-o0H8HpAZNdosB8qZoYLThzPbfNavISgMMIIgPSBvlHc",
+        "source_sha256": "82f5299d8fa5cef6376bbf4031b0bcb76932d5575b4f61fa6e58577517439457",
+        "target_digest": "fa6288467e944823c9599365a5b809df68814b2e11aac52b5796031e2d27350e"
+      },
       "source": {
         "authors": [
           "Laura Casabella",
@@ -36,7 +60,7 @@
         "revision": "3ffb5a3e381d783ebeb3b424dd8870281f758d61",
         "sha256": "82f5299d8fa5cef6376bbf4031b0bcb76932d5575b4f61fa6e58577517439457"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fa6288467e944823c9599365a5b809df68814b2e11aac52b5796031e2d27350e"
     }
   }
