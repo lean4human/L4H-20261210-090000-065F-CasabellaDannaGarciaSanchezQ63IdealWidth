@@ -30,11 +30,11 @@
           "Marco D’Anna",
           "Pedro A. García-Sánchez"
         ],
-        "locator": "§6, Question 6.3, p. 19 (printed and PDF). Numerical semigroups are defined on p. 2 in §2, normalized ideals on p. 4 in §3, and width on p. 5 before Proposition 3.4. Remark 4.19 on p. 11 gives the earlier lower bounds.",
+        "locator": "Section Six, Open Questions, Question 6.3 on printed and PDF page 19. Section Two on page 2 defines numerical semigroups, gaps, genus and multiplicity. Section Three on page 4 defines normalized ideals before Proposition Three point Three. Page 5 defines width before Proposition Three point Four. Remark Four point Nineteen on page 12 gives the earlier lower bounds.",
         "path": "README.md",
-        "prior_credit": "Casabella, D’Anna, and García-Sánchez posed Question 6.3 and gave earlier lower bounds in Remark 4.19. The cited TrureTuring dossier supplies a written proof of the binomial lower bound and residue coefficient upper bound. It also computes the maximum width at fixed multiplicity and genus.",
-        "revision": "de662bab6bc5ace97a98aff9aad6e90c8c3ef6f0",
-        "sha256": "b6f878ccaa9d3f22d88d4616b71b3961af84a0e09836c256b6341f08a4d2ecbf"
+        "prior_credit": "Laura Casabella, Marco D’Anna, and Pedro A. García-Sánchez posed Question 6.3 and gave the earlier lower bounds. The cited Trureturing dossier proves the binomial lower bound and the residue coefficient upper bound. The upper bound uses the symmetric chain decomposition for products of chains due to N. G. de Bruijn, Ca. van Ebbenhorst Tengbergen, and D. Kruyswijk.",
+        "revision": "3ffb5a3e381d783ebeb3b424dd8870281f758d61",
+        "sha256": "82f5299d8fa5cef6376bbf4031b0bcb76932d5575b4f61fa6e58577517439457"
       },
       "state": "preparing",
       "target_digest": "fa6288467e944823c9599365a5b809df68814b2e11aac52b5796031e2d27350e"
